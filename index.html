@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Premium Flashlight 🔦</title>
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #080808;
+      color: white;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      overflow: hidden;
+
+      transition: 0.5s;
+    }
+
+    body.light-on {
+      background: #fff8c5;
+      color: #111;
+    }
+
+
+    /* MAIN CONTAINER */
+
+    .container {
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+    }
+
+
+    /* FLASHLIGHT */
+
+    .flashlight {
+      position: relative;
+
+      width: 150px;
+      height: 290px;
+
+      margin: auto;
+    }
+
+
+    /* FLASHLIGHT HEAD */
+
+    .head {
+      position: absolute;
+
+      top: 0;
+      left: 15px;
+
+      width: 120px;
+      height: 90px;
+
+      background:
+        linear-gradient(
+          90deg,
+          #333,
+          #777,
+          #333
+        );
+
+      border-radius: 25px 25px 12px 12px;
+
+      z-index: 2;
+    }
+
+
+    /* BULB */
+
+    .bulb {
+      width: 65px;
+      height: 65px;
+
+      margin: 12px auto;
+
+      border-radius: 50%;
+
+      background: #181818;
+
+      border: 5px solid #444;
+
+      transition: 0.4s;
+    }
+
+    .bulb.on {
+      background: #fffbd1;
+
+      box-shadow:
+        0 0 20px white,
+        0 0 50px #fff59d,
+        0 0 100px #fff176,
+        0 0 180px #fff176;
+    }
+
+
+    /* HANDLE */
+
+    .handle {
+      position: absolute;
+
+      top: 70px;
+      left: 42px;
+
+      width: 66px;
+      height: 190px;
+
+      background:
+        linear-gradient(
+          90deg,
+          #222,
+          #555,
+          #222
+        );
+
+      border-radius: 10px 10px 30px 30px;
+    }
+
+
+    /* SWITCH */
+
+    .switch {
+      position: absolute;
+
+      top: 120px;
+      left: 55px;
+
+      width: 40px;
+      height: 65px;
+
+      border: none;
+      border-radius: 20px;
+
+      background: #e74c3c;
+      color: white;
+
+      cursor: pointer;
+
+      font-weight: bold;
+
+      z-index: 5;
+
+      transition: 0.3s;
+    }
+
+    .switch.on {
+      background: #00b894;
+    }
+
+
+    /* STATUS */
+
+    .status {
+      font-size: 20px;
+      font-weight: bold;
+
+      margin-top: 5px;
+    }
+
+
+    /* PAYMENT OVERLAY */
+
+    .overlay {
+      position: fixed;
+
+      inset: 0;
+
+      background: rgba(0, 0, 0, 0.85);
+
+      display: none;
+
+      justify-content: center;
+      align-items: center;
+
+      padding: 20px;
+
+      z-index: 100;
+    }
+
+    .overlay.show {
+      display: flex;
+    }
+
+
+    /* PAYMENT POPUP */
+
+    .payment-box {
+      width: 380px;
+
+      max-height: 95vh;
+
+      overflow-y: auto;
+
+      background: white;
+      color: #111;
+
+      padding: 25px;
+
+      border-radius: 20px;
+
+      text-align: center;
+
+      animation: popup 0.3s ease;
+    }
+
+
+    @keyframes popup {
+
+      from {
+        transform: scale(0.7);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+    }
+
+
+    .payment-box h2 {
+      margin-bottom: 10px;
+    }
+
+
+    .payment-text {
+      color: #555;
+
+      margin-bottom: 10px;
+    }
+
+
+    /* PRICE */
+
+    .price {
+      font-size: 40px;
+
+      font-weight: bold;
+
+      margin: 10px 0;
+    }
+
+
+    /* QR CODE */
+
+    .qr-code {
+      width: 220px;
+
+      max-width: 100%;
+
+      border-radius: 15px;
+
+      margin: 10px 0;
+
+      border: 3px solid #eee;
+    }
+
+
+    .scan-text {
+      font-weight: bold;
+
+      margin-bottom: 15px;
+    }
+
+
+    /* UPI BOX */
+
+    .upi-box {
+      background: #f2f2f2;
+
+      padding: 12px;
+
+      border-radius: 10px;
+
+      margin-bottom: 15px;
+    }
+
+
+    .upi-box small {
+      color: #777;
+    }
+
+
+    .upi-id {
+      font-size: 20px;
+
+      font-weight: bold;
+
+      margin-top: 5px;
+    }
+
+
+    /* BUTTONS */
+
+    .pay-btn,
+    .cancel-btn {
+
+      width: 100%;
+
+      padding: 14px;
+
+      border: none;
+
+      border-radius: 10px;
+
+      margin-top: 10px;
+
+      font-size: 16px;
+
+      cursor: pointer;
+    }
+
+
+    .pay-btn {
+      background: #00b894;
+      color: white;
+
+      font-weight: bold;
+    }
+
+
+    .pay-btn:hover {
+      background: #009d7e;
+    }
+
+
+    .cancel-btn {
+      background: #ddd;
+      color: #222;
+    }
+
+
+    .note {
+      font-size: 11px;
+
+      color: #999;
+
+      margin-top: 12px;
+    }
+
+
+    /* MOBILE */
+
+    @media (max-width: 450px) {
+
+      .payment-box {
+        width: 95%;
+        padding: 20px;
+      }
+
+      .qr-code {
+        width: 190px;
+      }
+
+      h1 {
+        font-size: 25px;
+      }
+
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+
+  <div class="container">
+
+    <h1>🔦 Premium Flashlight</h1>
+
+
+    <div class="flashlight">
+
+
+      <div class="head">
+
+        <div
+          class="bulb"
+          id="bulb">
+        </div>
+
+      </div>
+
+
+      <div class="handle"></div>
+
+
+      <button
+        class="switch"
+        id="switchBtn"
+        onclick="toggleFlashlight()">
+
+        OFF
+
+      </button>
+
+
+    </div>
+
+
+    <div
+      class="status"
+      id="status">
+
+      Flashlight is OFF
+
+    </div>
+
+
+  </div>
+
+
+
+  <!-- PAYMENT POPUP -->
+
+
+  <div
+    class="overlay"
+    id="paymentOverlay">
+
+
+    <div class="payment-box">
+
+
+      <h2>💳 Payment Required</h2>
+
+
+      <p class="payment-text">
+        Want to turn the flashlight OFF? 😭
+      </p>
+
+
+      <div class="price">
+        ₹499
+      </div>
+
+
+      <!-- YOUR QR IMAGE -->
+
+      <img
+        src="qr.jpeg"
+        alt="UPI Payment QR Code"
+        class="qr-code"
+      >
+
+
+      <div class="scan-text">
+        Scan QR to Pay ₹499
+      </div>
+
+
+      <div class="upi-box">
+
+        <small>
+          Or pay at UPI ID
+        </small>
+
+        <div class="upi-id">
+          umraan@fam
+        </div>
+
+      </div>
+
+
+      <button
+        class="pay-btn"
+        onclick="openPayment()">
+
+        Pay ₹499 at umraan@fam
+
+      </button>
+
+
+      <button
+        class="cancel-btn"
+        onclick="cancelPayment()">
+
+        Cancel & Keep It ON 🔦
+
+      </button>
+
+
+      <div class="note">
+        The flashlight remains ON unless the page is refreshed.
+      </div>
+
+
+    </div>
+
+
+  </div>
+
+
+
+  <script>
+
+    let flashlightOn = false;
+
+
+    function toggleFlashlight() {
+
+
+      if (flashlightOn === false) {
+
+
+        flashlightOn = true;
+
+
+        document.body.classList.add(
+          "light-on"
+        );
+
+
+        document
+          .getElementById("bulb")
+          .classList.add("on");
+
+
+        document
+          .getElementById("switchBtn")
+          .classList.add("on");
+
+
+        document
+          .getElementById("switchBtn")
+          .innerText = "ON";
+
+
+        document
+          .getElementById("status")
+          .innerText =
+          "Flashlight is ON 🔦";
+
+
+      }
+
+
+      else {
+
+
+        document
+          .getElementById("paymentOverlay")
+          .classList.add("show");
+
+
+      }
+
+
+    }
+
+
+
+    function openPayment() {
+
+
+      const upiURL =
+        "upi://pay?pa=umraan@fam" +
+        "&pn=Umraan%20Siddiqui" +
+        "&am=499" +
+        "&cu=INR" +
+        "&tn=Turn%20Off%20Flashlight";
+
+
+      window.location.href = upiURL;
+
+
+    }
+
+
+
+    function cancelPayment() {
+
+
+      document
+        .getElementById("paymentOverlay")
+        .classList.remove("show");
+
+
+      document
+        .getElementById("status")
+        .innerText =
+        "Nice try 😭 Flashlight stays ON";
+
+
+    }
+
+
+  </script>
+
+
+</body>
+</html>
